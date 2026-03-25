@@ -1,0 +1,198 @@
+# ============================================================
+# MASTER KNOWLEDGE REPOSITORY
+# Campaign: [CAMPAIGN_NAME]
+# System: [SYSTEM — e.g., SW5e, D&D 5e, Pathfinder 2e]
+# ============================================================
+# PURPOSE: Single source of truth for all campaign knowledge.
+# Stores canon timeline, campaign history, characters, and lore.
+# All dates should use a consistent notation (e.g., BBY/ABY for
+# Star Wars, or DR for Forgotten Realms, or Session # for generic).
+#
+# TAGS:
+#   [NON-CANON: INTENTIONAL] — DM has confirmed to include despite
+#                               conflicting with published canon.
+# ============================================================
+
+metadata:
+  campaign_name: "[CAMPAIGN_NAME]"
+  system: "[SYSTEM]"
+  setting: "[SETTING]"
+  created: "[YYYY-MM-DD]"
+  last_updated: "[YYYY-MM-DD]"
+  dm: "[DM NAME]"
+  date_notation: "[e.g., BBY/ABY, DR, Session #]"
+
+# ============================================================
+# SERIES STRUCTURE (delete if standalone campaign)
+# ============================================================
+series_structure_note: >
+  This is a single [N]-act story told across [N] campaigns.
+  Each campaign is one act.
+
+campaign_timeline:
+  - id: "campaign_1"
+    title: "[Campaign 1 Title]"
+    act: "Act I of N"
+    era: "[Era name]"
+    years: "[Start] to [End]"
+    status: "IN DEVELOPMENT"  # IN DEVELOPMENT | ACTIVE | COMPLETE
+    canonical_anchor_start: "[Canon event at start]"
+    canonical_anchor_end: "[Canon event at end]"
+    sessions_planned: "~12–18"
+    act_role: >
+      [What this act establishes in the larger story.]
+
+  - id: "campaign_2"
+    title: "[Campaign 2 Title]"
+    act: "Act II of N"
+    era: "[Era name]"
+    years: "[Start] to [End]"
+    status: "FUTURE"
+    act_role: >
+      [What this act does — escalation, cost, consequence.]
+
+  - id: "campaign_3"
+    title: "[Campaign 3 Title]"
+    act: "Act III of N"
+    era: "[Era name]"
+    years: "[Start] to [End]"
+    status: "FUTURE"
+    act_role: >
+      [Series conclusion. All threads resolve here.]
+
+# ============================================================
+# CANON TIMELINE
+# ============================================================
+# Add key events from the published setting that your campaign
+# takes place within. Verify all entries against canon sources.
+# ============================================================
+canon_timeline:
+  note: >
+    All dates use [DATE_NOTATION]. Verify entries against
+    [CANON_SOURCE_URL].
+  events:
+    - date: "[DATE]"
+      event: "[Event name]"
+      significance: "[Why this matters to the campaign]"
+      source: "[Canon source — book, show, film, etc.]"
+      verified: true
+
+# ============================================================
+# PLAYER CHARACTERS
+# ============================================================
+player_characters:
+  - id: "pc_1"
+    name: "[Character Name]"
+    player: "[Player Name]"
+    class: "[Class]"
+    subclass: "[Subclass]"
+    species: "[Species]"
+    background: "[Background]"
+    level: 1
+    status: "ACTIVE"  # ACTIVE | RETIRED | DECEASED
+    introduced: "[Session # or date]"
+    key_moments: []
+    unresolved_threads: []
+
+# ============================================================
+# NPCS
+# ============================================================
+npcs:
+  - id: "npc_1"
+    name: "[NPC Name]"
+    affiliation: "[Faction/Group]"
+    role: "[Role in story]"
+    canon: true  # false if [NON-CANON: INTENTIONAL]
+    non_canon_note: ""  # populate if canon: false
+    status: "ALIVE"  # ALIVE | DECEASED | UNKNOWN
+    last_seen: "[Session # or date]"
+    key_facts:
+      - "[Fact 1 — verified canon or campaign-established]"
+    dm_secrets:
+      - "[Hidden info players don't know yet]"
+    unresolved_threads:
+      - "[Thread that needs payoff]"
+
+# ============================================================
+# LOCATIONS
+# ============================================================
+locations:
+  - id: "loc_1"
+    name: "[Location Name]"
+    type: "[Planet / Station / City / Building]"
+    region: "[Region]"
+    canon: true
+    status: "[Current state in campaign era]"
+    visited: false
+    sessions_featured: []
+    key_facts: []
+    dm_notes: ""
+
+# ============================================================
+# FACTIONS
+# ============================================================
+factions:
+  - id: "faction_1"
+    name: "[Faction Name]"
+    alignment: "[Alignment or disposition]"
+    canon: true
+    current_status: "[Active / Fractured / Destroyed]"
+    relationship_to_party: "[Allied / Neutral / Hostile / Unknown]"
+    key_members: []
+    goals: "[What they want]"
+    dm_notes: ""
+
+# ============================================================
+# UNRESOLVED THREADS
+# ============================================================
+# Track plot threads that need payoff. Include which campaign
+# they are expected to resolve in.
+# ============================================================
+unresolved_threads:
+  - id: "thread_1"
+    name: "[Thread Name]"
+    origin: "[Campaign/Session where this was planted]"
+    description: "[What was established]"
+    expected_resolution: "[Campaign X — Act X]"
+    status: "OPEN"  # OPEN | PARTIALLY_RESOLVED | RESOLVED
+    players_aware: false  # true if players know about it
+
+# ============================================================
+# SESSION LOG
+# ============================================================
+# Brief log of completed sessions for quick reference.
+# Full notes live in dm_notes/ directory.
+# ============================================================
+session_log:
+  - session: 1
+    date: "[YYYY-MM-DD]"
+    title: "[Session Title]"
+    era: "[In-universe date]"
+    key_events: []
+    pcs_present: []
+    npcs_introduced: []
+    locations_visited: []
+    threads_opened: []
+    threads_advanced: []
+    hooks_planted: []
+
+# ============================================================
+# DM EYES ONLY
+# ============================================================
+# Master plot secrets — never put in player-facing documents.
+# ============================================================
+dm_secrets:
+  big_bad:
+    name: "[BBEG Name]"
+    canon: true
+    true_identity: "[Hidden identity if applicable]"
+    true_goals: "[What they actually want]"
+    player_facing_identity: "[What players currently think]"
+    reveal_planned: "[Campaign X, Session Y]"
+    non_canon_note: ""  # populate if [NON-CANON: INTENTIONAL]
+
+  hidden_truths:
+    - id: "truth_1"
+      description: "[Secret fact]"
+      reveal_planned: "[When/how players will learn this]"
+      impact: "[How this changes everything when revealed]"
